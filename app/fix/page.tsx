@@ -35,7 +35,7 @@ export default function FixPage() {
           <div className="wrap plate">
             <div>
               <h1>Inside your email,<br /> WhatsApp and<br /> ChatGPT.</h1>
-              <p>One colleague for chartering, <span style={{ whiteSpace: "nowrap" }}>post-fixture</span> ops and laytime. Drafts only.</p>
+              <p>One colleague for chartering, <span style={{ whiteSpace: "nowrap" }}>post-fixture</span> ops and laytime. Works where you do. You send every message.</p>
               <CallLink />
             </div>
             <NightWatch priority />

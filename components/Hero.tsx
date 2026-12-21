@@ -11,7 +11,7 @@ export default function Hero() {
         <div className="hero-copy">
           <p className="signature"><Mark />Fix by Berth</p>
           <h1>A chartering colleague<br /> inside your email,<br /> WhatsApp and ChatGPT.</h1>
-          <p className="intro">Works with Outlook, Gmail, IMAP, Teams and Claude.<br /> No new platform. Drafts only.</p>
+          <p className="intro">Works with Outlook, Gmail, IMAP, Teams and Claude.<br /> Works where you do. You send every message.</p>
           <div className="cta-row">
             <Link className="textlink" href="/fix">See Fix at work <Arrow /></Link>
             <CallLink />

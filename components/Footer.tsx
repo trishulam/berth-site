@@ -11,7 +11,7 @@ export default function Footer() {
         <Trails />
         <div className="wrap">
           <h2>Every voyage, <em>understood.</em></h2>
-          <p>Live demo on a sample voyage. No inbox access needed.</p>
+          <p>Forward one voyage pack to Fix, or book a live walkthrough. No inbox access needed.</p>
           <div className="cta-row">
             <CallLink />
             <a className="textlink" href={`mailto:${EMAIL}`}>{EMAIL}</a>

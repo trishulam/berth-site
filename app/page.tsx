@@ -15,7 +15,7 @@ export default function Home() {
               <div>
                 <h2>Why Berth</h2>
                 <p className="thesis-lead">A rate comes in by email. A broker revises it on WhatsApp. By the time you open Teams, which number counts?</p>
-                <p>Fix follows the voyage across the channels you choose. Ask in Teams or your AI app and pick up where the desk left off.</p>
+                <p>Fix follows the voyage across the channels you choose, learns your desk’s rules, keeps watches on open threads, and builds finished Excel, Word and PDF files on demand.</p>
               </div>
               <Channels />
             </div>
