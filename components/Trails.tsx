@@ -10,7 +10,37 @@ type Lane = [weight: number, x: number[], y: number[], halfWidth: number[]];
 type Point = { x: number; y: number; radius: number };
 
 function waypoints([, xs, ys, widths]: Lane): Point[] {
-  return xs.map((x, i) => ({ x: x * WIDTH, y: ys[i] * HEIGHT, radius: widths[i] * WIDTH }));
+  const points = xs.map((x, i) => ({ x: x * WIDTH, y: ys[i] * HEIGHT, radius: widths[i] * WIDTH }));
+  // Keep long open-water legs from pulling the spline out of narrow straits.
+  // Add a shoulder on the approach and departure, without repeating a knot.
+  return points.flatMap((p, i) => {
+    const q = points[i + 1];
+    if (!q) return [p];
+    const length = Math.hypot(q.x - p.x, q.y - p.y);
+    if (length < 26) return [p];
+    const between = (t: number) => ({
+      x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t,
+      radius: p.radius + (q.radius - p.radius) * t,
+    });
+    const leg = [p];
+    if (p.radius < 1) leg.push(between(12 / length));
+    if (q.radius < 1) leg.push(between(1 - 12 / length));
+    return leg;
+  });
+}
+
+// Keep the same exposure on resize and in the reduced-motion still.
+function randomSource(seed: number) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
+// A bounded bell curve. Independent samples at every waypoint would braid
+// the currents, so let the cross-track displacement drift slowly instead.
+function normal(random: () => number) {
+  return (random() + random() + random() + random() - 2) * 1.73;
 }
 
 // A few routes double back. Check after offsetting, since a wide lane can
@@ -24,7 +54,7 @@ function removeHairpins(points: { x: number; y: number }[]) {
       const first = Math.hypot(dx, dy), next = Math.hypot(p.x - b.x, p.y - b.y);
       const dot = dx * (p.x - b.x) + dy * (p.y - b.y);
       // Shorter legs need a gentler change in heading.
-      const minCosine = Math.max(-.45, 1 - Math.min(first, next) / 22);
+      const minCosine = Math.max(-.45, 1 - Math.min(first, next) / 15);
       if (dot > minCosine * first * next) break;
       clean.pop();
     }
@@ -35,13 +65,15 @@ function removeHairpins(points: { x: number; y: number }[]) {
 
 // Offset the control polygon, then round it with a cubic B-spline. Adjacent
 // spans share position, tangent and curvature even at tightly packed ports.
-function track(points: Point[], offset: number) {
+function track(points: Point[], offset: number, random: () => number) {
+  let drift = normal(random);
   const last = points.length - 1;
   const controls = removeHairpins(points.map(({ x, y, radius }, i) => {
     const a = points[Math.max(0, i - 1)], b = points[Math.min(last, i + 1)];
     const dx = b.x - a.x, dy = b.y - a.y;
-    const shift = offset * (1.6 + radius * 1.9) / (Math.hypot(dx, dy) || 1);
-    const ease = i === 0 || i === last ? 0 : .1;
+    drift = .78 * drift + .62 * normal(random);
+    const shift = (offset + drift * .52) * radius / (Math.hypot(dx, dy) || 1);
+    const ease = i === 0 || i === last ? 0 : .065;
     return {
       x: x + ease * (a.x + b.x - 2*x) - dy * shift,
       y: y + ease * (a.y + b.y - 2*y) + dx * shift,
@@ -93,17 +125,19 @@ function beacon({ lane, wake }: typeof BRASS) {
 
 function fleet() {
   const warm = beacon(BRASS), cool = beacon(SLATE);
+  const random = randomSource(193);
   return (lanes as Lane[]).flatMap(lane => {
     const points = waypoints(lane);
     const count = Math.ceil(lane[0] / 18);
     return Array.from({ length: count }, (_, i) => {
-      const offset = (i + .5) / count * 2 - 1;
-      const path = track(points, offset);
-      const gold = lane[0] >= 40 && Math.abs(offset) < .51;
+      const gold = lane[0] >= 40 && i % 3 !== 2;
+      const offset = normal(random) * (gold ? .68 : 1.32);
+      const path = track(points, offset, random);
       return {
-        path, gold, points, offset, count, position: Math.random() * (path.length / 2 - 1),
-        direction: Math.random() < .5 ? -1 : 1,
-        speed: 5 + Math.random() * 7, opacity: (.45 + Math.random() * .5) * (gold ? 1 : .66),
+        path, gold, points, major: lane[0] >= 40,
+        position: random() * (path.length / 2 - 1),
+        direction: random() < .5 ? -1 : 1, tail: 7 + Math.floor(random() * 12),
+        speed: 4 + random() * 6, opacity: (.42 + random() * .56) * (gold ? 1 : .68),
         light: gold ? warm : cool, palette: gold ? BRASS : SLATE,
       };
     });
@@ -117,11 +151,11 @@ type Fleet = ReturnType<typeof fleet>;
 function paintStrand(ctx: CanvasRenderingContext2D, glow: CanvasRenderingContext2D,
   path: Float32Array, color: string, core: boolean, strength: number) {
   const end = path.length / 2 - 1;
-  const fade = Math.min(24, Math.floor(end / 2));
+  const fade = Math.min(22, Math.floor(end / 2));
   if (!fade) return;
-  ctx.lineWidth = core ? .88 : .58;
-  ctx.globalAlpha = strength * (core ? .21 : .11);
-  glow.globalAlpha = strength * .15;
+  ctx.lineWidth = core ? .94 : .56;
+  ctx.globalAlpha = strength * (core ? .22 : .086);
+  glow.globalAlpha = strength * .14;
 
   function ramp(tip: number, inner: number) {
     const gradient = ctx.createLinearGradient(path[2*tip], path[2*tip + 1], path[2*inner], path[2*inner + 1]);
@@ -146,39 +180,74 @@ function paintStrand(ctx: CanvasRenderingContext2D, glow: CanvasRenderingContext
   section(end - fade, end, ramp(end, end - fade));
 }
 
+// Endpoints form small, irregular groups of harbour lights. Their extent
+// and exposure follow the traffic converging there, even in a still frame.
+function harbours(ctx: CanvasRenderingContext2D) {
+  const random = randomSource(807);
+  const ports = new Map<number, { x: number; y: number; traffic: number }>();
+  for (const [weight, xs, ys] of lanes as Lane[]) {
+    for (const i of [0, xs.length - 1]) {
+      const x = xs[i] * WIDTH, y = ys[i] * HEIGHT;
+      const key = Math.round(x) + WIDTH * Math.round(y);
+      const traffic = weight + (ports.get(key)?.traffic ?? 0);
+      ports.set(key, { x, y, traffic });
+    }
+  }
+  const amber = beacon(BRASS);
+  for (const { x, y, traffic } of ports.values()) {
+    const heat = Math.min(1, Math.sqrt(traffic / 420));
+    const radius = 39 * heat;
+    ctx.globalAlpha = heat * .26;
+    ctx.drawImage(amber, x - radius, y - radius, 2 * radius, 2 * radius);
+    for (let i = 0; i < 16 * heat; i++) {
+      const cx = x + normal(random) * 9 * heat, cy = y + normal(random) * 7 * heat;
+      for (let j = 0; j < 14; j++) {
+        const size = .82 + random() ** 4 * 2.4;
+        ctx.globalAlpha = heat * (.19 + random() * .72);
+        ctx.drawImage(amber, cx + normal(random) * 3, cy + normal(random) * 2.5, size, size);
+      }
+    }
+  }
+}
+
 // Cache the light field on its own canvas. Only the wakes repaint in motion.
 function paint(ctx: CanvasRenderingContext2D, ships: Fleet) {
+  const random = randomSource(431);
   const light = document.createElement("canvas");
   light.width = WIDTH / 2;
   light.height = HEIGHT / 2;
   const glow = light.getContext("2d")!;
   glow.scale(.5, .5);
-  glow.lineWidth = 8;
+  glow.lineWidth = 6;
   glow.lineJoin = "round";
   ctx.lineCap = "butt";
   ctx.globalCompositeOperation = "source-over";
-  // Lay the brass cores over the slate so busy crossings stay warm.
-  const layers = [...ships.entries()].sort(([, a], [, b]) => Number(a.gold) - Number(b.gold));
-  for (const [i, { path, gold, palette, points, offset, count }] of layers) {
-    const end = path.length / 2 - 1;
-    if (end < 8) continue;
-    const strength = Math.min(1, end / 45) * (gold ? 1 : .54);
-    for (let strand = -2; strand <= 2; strand++) {
-      const seed = i * 5 + strand;
-      const drift = (strand + .32 * Math.sin(seed)) * .45 / count;
-      const thread = strand === 0 ? path : track(points, offset + drift);
-      paintStrand(ctx, glow, thread, palette.lane, strand === 0, strength);
+  // Expose cool, diffuse ocean traffic first, then the warmer trade routes.
+  for (const warm of [false, true]) {
+    for (const { path, points, gold, major } of ships) {
+      if (path.length < 18) continue;
+      const strength = Math.min(1, path.length / 180);
+      for (let i = 0; i < 10; i++) {
+        const brass = i === 0 ? gold : major && i % 2 === 0;
+        if (brass !== warm) continue;
+        const offset = normal(random) * (brass ? .90 : 1.68);
+        const thread = i === 0 ? path : track(points, offset, random);
+        const color = (brass ? BRASS : SLATE).lane;
+        const exposure = strength * (brass ? 1 : .66) * (.32 + random() * 1.18);
+        paintStrand(ctx, glow, thread, color, i === 0, exposure);
+      }
     }
   }
 
   ctx.globalCompositeOperation = "lighter";
-  const passes = "filter" in ctx ? [[3, .57], [12, .28]] : [[0, .45]];
+  const passes = "filter" in ctx ? [[2, .56], [9, .34], [26, .18]] : [[0, .45]];
   for (const [radius, opacity] of passes) {
     ctx.filter = `blur(${radius * ctx.canvas.width / WIDTH}px)`;
     ctx.globalAlpha = opacity;
     ctx.drawImage(light, 0, 0, WIDTH, HEIGHT);
   }
   ctx.filter = "none";
+  harbours(ctx);
 }
 
 function draw(ctx: CanvasRenderingContext2D, ships: Fleet, dt: number, left: number, right: number) {
@@ -195,7 +264,7 @@ function draw(ctx: CanvasRenderingContext2D, ships: Fleet, dt: number, left: num
     const fade = Math.min(1, ship.position / 24, (end - ship.position) / 24);
 
     // One continuous wake. Its half-width falls quadratically astern.
-    const length = Math.min(14, direction > 0 ? index : end - index - 1);
+    const length = Math.min(ship.tail, direction > 0 ? index : end - index - 1);
     ctx.globalAlpha = ship.opacity * fade * fade * (3 - 2 * fade);
     ctx.fillStyle = ship.palette.wake;
     ctx.beginPath();
@@ -204,7 +273,7 @@ function draw(ctx: CanvasRenderingContext2D, ships: Fleet, dt: number, left: num
         const k = side < 0 ? n : length - n;
         const j = i - 2 * k * direction;
         const dx = path[j+2] - path[j], dy = path[j+3] - path[j+1];
-        const spread = side * .48 * (1 - k / (length || 1)) ** 2;
+        const spread = side * .45 * (1 - k / (length || 1)) ** 2;
         ctx.lineTo(path[j] + t * dx - dy * spread, path[j+1] + t * dy + dx * spread);
       }
     }
@@ -248,8 +317,8 @@ export default function Trails() {
     const render = () => {
       // Skip ships outside the closing band, leaving space for their wakes.
       const rect = canvas.getBoundingClientRect();
-      left = -rect.left * WIDTH / rect.width - 32;
-      right = (window.innerWidth - rect.left) * WIDTH / rect.width + 32;
+      left = -rect.left * WIDTH / rect.width - 46;
+      right = (window.innerWidth - rect.left) * WIDTH / rect.width + 46;
       const ratio = Math.min(window.devicePixelRatio, 2, 4800 / rect.width);
       const width = Math.round(rect.width * ratio);
       const height = Math.round(rect.height * ratio);
@@ -272,6 +341,13 @@ export default function Trails() {
         sync();
       }
     });
+    // Prepare the static exposure just before it scrolls into view.
+    const prepare = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      render();
+      prepare.disconnect();
+    }, { rootMargin: "400px" });
+    prepare.observe(band);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) render();
@@ -284,6 +360,7 @@ export default function Trails() {
     document.addEventListener("visibilitychange", sync);
     return () => {
       cancelAnimationFrame(raf);
+      prepare.disconnect();
       observer.disconnect();
       resize.disconnect();
       reduce.removeEventListener("change", sync);
