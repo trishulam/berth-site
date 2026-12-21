@@ -1,18 +1,22 @@
-export type QA = { q: string; a: string };
+const QUESTIONS = [
+  ["Who is it for?", "Dry-bulk operators, owners' chartering desks, cargo charterers, and shipbrokers."],
+  ["How do we start?", "Book a 20-minute call. We’ll walk through a sample voyage together, from a cargo order to the laytime calculation. No inbox access needed."],
+  ["Can Fix send a message for me?", "Fix prepares a draft. You review it, make any changes and click Send. Fix never contacts a counterparty on its own."],
+  ["Who controls access to our mail and chats?", "You choose the mailboxes and chats. Fix never exposes a browsable archive of your mail, and nothing leaves the desk without your click."],
+  ["Do we need ChatGPT or Claude?", "No. You can work with Fix by email, WhatsApp or Teams. If you already use an AI app that supports MCP, you can connect it to ask about your desk’s book."],
+];
 
-export default function Faq({ id, items }: { id: string; items: QA[] }) {
+export default function Faq() {
   return (
-    <section className={`section wrap s5`} id={id}>
-      <div className="grid">
-        <h2>Questions</h2>
-        <div className="faq">
-          {items.map((it, i) => (
-            <details key={it.q} open={i === 0}>
-              <summary>{it.q}</summary>
-              <p className="body">{it.a}</p>
-            </details>
-          ))}
-        </div>
+    <section className="wrap section split" id="faq">
+      <h2>Questions</h2>
+      <div className="faq">
+        {QUESTIONS.map(([question, answer], index) => (
+          <details key={question} open={index === 0}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );
