@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Nav from "@/components/Nav";
-import Effects from "@/components/Effects";
+import Footer from "@/components/Footer";
 
 const serif = localFont({
   src: [
@@ -23,9 +23,9 @@ const sans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Berth", template: "%s · Berth" },
-  description: "Fix by Berth. Agents for every desk in maritime trade.",
-  metadataBase: new URL("https://berth.ai"),
+  title: { default: "Fix by Berth", template: "%s · Berth" },
+  description: "A chartering colleague inside your email, WhatsApp and ChatGPT. From the first cargo match to post-fixture operations and laytime.",
+  metadataBase: new URL("https://berthmaritime.com"),
   openGraph: { siteName: "Berth", type: "website" },
 };
 
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Nav />
         {children}
-        <Effects />
+        <Footer />
       </body>
     </html>
   );
