@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="wrap">
         <div className="hero-copy">
           <h1>A chartering colleague<br /> inside your email,<br /> WhatsApp and ChatGPT.</h1>
-          <p className="intro">Fix works in Outlook, Gmail, IMAP, Teams and Claude.<br /> It prepares the work. You send every message.</p>
+          <p className="intro">Fix matches cargoes to open ships, runs the voyage estimate and drafts the reply. You send every message.</p>
           <div className="cta-row">
             <FilmLink />
             <CallLink />

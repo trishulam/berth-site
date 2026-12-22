@@ -4,15 +4,15 @@ import Arrow from "./Arrow";
 const STAGES = [
   {
     title: "Reads mail and chosen chats", type: "Match", context: "07:30",
-    lead: "3 cargoes fit MV Anchor Bay", detail: "Open Fujairah 14 Jan · 340–800 nm ballast.",
+    lead: "3 cargoes fit MV Anchor Bay", detail: "Open Fujairah 10 Jan · 354–790 nm ballast.",
   },
   {
     title: "Prices voyages and redlines CPs", type: "Draft", context: "Inbox",
-    lead: "USD 13.75 pmt · $14.8k/d", detail: "17.6d estimate + Excel workbook attached.",
+    lead: "USD 14.50 per t · $16.5k/d", detail: "20.4-day estimate, Excel workbook attached.",
   },
   {
-    title: "Checks docs and runs laytime", type: "Alert", context: "B/L & SOF",
-    lead: "Discharge port differs from CP", detail: "42.5h on demurrage ($34,531).",
+    title: "Checks docs and runs laytime", type: "Alert", context: "CP & SOF",
+    lead: "They wrote five days. We agreed three.", detail: "Later: 42.5h on demurrage, $34,531.",
   },
 ];
 
@@ -21,11 +21,10 @@ export default function Lifecycle() {
     <section className="paper" id="lifecycle">
       <div className="wrap">
         <div className="folio">
-          <span>How it works</span>
           <span>Chartering · Post-fixture ops · Laytime</span>
         </div>
         <div className="lifecycle-head">
-          <h2>From first match<br /> to <em>final settlement.</em></h2>
+          <h2>How Fix <em>works.</em></h2>
           <div>
             <p>Fix by Berth is one <span style={{ whiteSpace: "nowrap" }}>always-on</span> colleague for the whole commercial voyage.</p>
             <Link className="textlink" href="/fix#circular">Follow a sample voyage <Arrow /></Link>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CallLink from "@/components/CallLink";
 import FilmLink from "@/components/FilmLink";
-import { Channels, NightWatch, Trust } from "@/components/Desk";
+import { Channels, Trust } from "@/components/Desk";
 import Ledger from "@/components/Ledger";
 import Faq from "@/components/Faq";
 
@@ -10,49 +10,33 @@ export const metadata: Metadata = {
   description: "Follow one dry-bulk voyage with Fix. Match cargoes, price a voyage, redline a charter party and check laytime inside the tools your desk uses.",
 };
 
-const STEPS = [
-  ["Match", "Compare cargo orders with open tonnage. Check ballast distance, laycan and gear before you offer."],
-  ["Price", "Run the voyage estimate, compare TCE and redline the charter party against agreed terms."],
-  ["Draft", "Prepare the offer, counter and clean recap in your email. Review each draft and send it yourself."],
-  ["Check", "Check the draft B/L against the CP, read the SOF and calculate laytime and demurrage in Excel."],
+const SAYS = [
+  ["Monday", "Three cargoes fit Anchor Bay."],
+  ["Friday", "They wrote five days. We agreed three."],
+  ["five weeks later", "She’s on demurrage. $34,531, and the sheet is ready."],
 ];
 
 export default function FixPage() {
   return (
     <>
-      <header className="cover">
-        <div className="wrap plate">
+      <header className="paper cover">
+        <div className="wrap">
           <div>
-            <h1>Inside your email,<br /> WhatsApp and<br /> ChatGPT.</h1>
-            <p>Fix is one colleague for chartering, <span style={{ whiteSpace: "nowrap" }}>post-fixture</span> ops and laytime. You send every message.</p>
+            <h1>One colleague, from first match to <em>final settlement.</em></h1>
+            <p>Fix stays with the ship and remembers what was agreed. You send every message.</p>
             <div className="cta-row">
               <FilmLink />
               <CallLink />
             </div>
           </div>
-          <NightWatch priority />
+          <ol className="says">
+            {SAYS.map(([when, line]) => (
+              <li key={when}><span><em>Fix</em>, {when}</span>{line}</li>
+            ))}
+          </ol>
         </div>
       </header>
       <main>
-        <section className="paper">
-          <div className="wrap section" id="what">
-            <h2>What Fix does</h2>
-            <div className="steps">
-              {STEPS.map(([title, description], i) => (
-                <div key={title}>
-                  <span className="label">0{i + 1}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-              ))}
-            </div>
-            <div className="three stats">
-              <div><b>24/7</b><p>Watch on incoming orders and positions</p></div>
-              <div><b>1</b><p>Colleague from first offer to final account</p></div>
-              <div><b>0</b><p>External messages sent without your click</p></div>
-            </div>
-          </div>
-        </section>
         <Ledger />
         <div className="paper">
           <div className="wrap section"><Channels /></div>

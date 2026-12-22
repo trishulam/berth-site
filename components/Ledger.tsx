@@ -4,39 +4,38 @@ function Attachment({ name }: { name: "Estimate" | "Laytime" }) {
       <svg width="15" height="18" viewBox="0 0 15 18" fill="none" stroke="currentColor" aria-hidden="true">
         <path d="M1 1h8l5 5v11H1zM9 1v5h5M4 9h7M4 12h7M7 9v6" />
       </svg>
-      Cramond-Island-{name}.xlsx
+      Anchor-Bay-{name}.xlsx
     </div>
   );
 }
 
 const MOMENTS = [
   {
-    date: "04 Jan", stage: "Match", channel: "Email + WhatsApp",
-    event: "An order lands for 50k steam coal, Taboneo to Krishnapatnam, laycan 20–25 Jan.",
-    action: "Fix matches MV Cramond Island from last week’s position list.",
+    date: "Monday", stage: "Match", channel: "Email + WhatsApp",
+    event: "Anchor Bay opens at Fujairah in six days, with no cargo.",
+    action: "Fix reads the morning’s mail and chats, and finds 58,000 t of salt from Kandla to Chittagong.",
     title: "Draft · Inbox",
     slip: (
       <>
-        <div className="recipient">To <strong>Owners’ brokers</strong><button disabled>Send</button></div>
+        <div className="recipient">To <strong>Charterers’ broker</strong><button disabled>Send</button></div>
         <p className="enquiry">
-          Please offer MV Cramond Island.<br />
-          50k steam coal, Taboneo / Krishnapatnam.<br />
-          Can she make 20–25 Jan?
+          We would be grateful if charterers could kindly consider MV Anchor Bay
+          for 58,000 t salt, Kandla / Chittagong, laycan 14–20 January.
         </p>
       </>
     ),
   },
   {
-    date: "07 Jan", stage: "Price & Counter", channel: "Voyage estimate",
-    event: "Owners indicate $14.50 pmt.",
-    action: "Fix runs sea distances, compares your last three fixtures ($13.40 to $14.10) and drafts a $13.75 counter.",
+    date: "Monday", stage: "Price", channel: "Voyage estimate",
+    event: "Kandla is 790 nm from Fujairah.",
+    action: "Fix works out the freight that pays her, and drafts the offer at USD 14.50.",
     title: "TCE workbook",
     slip: (
       <>
         <dl className="estimate">
-          <div><dt>Freight</dt><dd>USD 13.75 pmt</dd></div>
-          <div><dt>Duration</dt><dd>17.6d</dd></div>
-          <div><dt>TCE</dt><dd>$14,800/d</dd></div>
+          <div><dt>Freight</dt><dd>USD 14.50 per t</dd></div>
+          <div><dt>Duration</dt><dd>20.4 days</dd></div>
+          <div><dt>TCE</dt><dd>$16,500 / day</dd></div>
           <div><dt>Status</dt><dd>Draft ready</dd></div>
         </dl>
         <Attachment name="Estimate" />
@@ -44,24 +43,24 @@ const MOMENTS = [
     ),
   },
   {
-    date: "24 Jan", stage: "Pre-Release Check", channel: "Ops audit",
-    event: "The agents send the draft bill of lading.",
-    action: "Fix checks every field against the agreed charter party before release.",
-    title: "B/L check · Flagged",
+    date: "Friday", stage: "Check", channel: "Charter party",
+    event: "The charter party arrives after the ship is fixed.",
+    action: "Fix reads every line against what was agreed, and marks the one that changed.",
+    title: "Charter party · Clause 7",
     slip: (
       <>
         <dl className="comparison">
-          <div><dt>Charter party</dt><dd>Krishnapatnam</dd></div>
-          <div><dt>Draft B/L</dt><dd>Kakinada <span>Mismatch</span></dd></div>
+          <div><dt>Agreed</dt><dd>Three banking days</dd></div>
+          <div><dt>They wrote</dt><dd>Five banking days <span>Changed</span></dd></div>
         </dl>
-        <p className="slip-foot">Correction drafted for agent</p>
+        <p className="slip-foot">Correction marked in the Word file</p>
       </>
     ),
   },
   {
-    date: "10 Feb", stage: "Settlement", channel: "Laytime & Demurrage",
-    event: "Discharge finishes at Krishnapatnam.",
-    action: "Fix reads the Statement of Facts and compares time used with laytime allowed.",
+    date: "Five weeks later", stage: "Settle", channel: "Laytime",
+    event: "Discharge finishes at Chittagong.",
+    action: "Fix counts the laytime hour by hour from the Statement of Facts, and prepares the claim.",
     title: "Laytime sheet",
     slip: (
       <>
@@ -80,11 +79,11 @@ export default function Ledger() {
     <section className="section wrap" id="circular" aria-labelledby="voyage">
       <div className="ledger-head">
         <h2 id="voyage">One voyage, <em>four moments.</em></h2>
-        <p>Sample voyage · MV Cramond Island</p>
+        <p>Sample voyage · MV Anchor Bay</p>
       </div>
       <ol className="ledger">
         {MOMENTS.map(({ date, stage, channel, event, action, title, slip }) => (
-          <li key={date}>
+          <li key={stage}>
             <div className="moment">
               <div className="dateline"><span>{date}</span>{channel}</div>
               <h3>{stage}</h3>
