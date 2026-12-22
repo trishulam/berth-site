@@ -1,5 +1,5 @@
 const QUESTIONS = [
-  ["Who is it for?", "Dry-bulk operators, owners' chartering desks, cargo charterers, and shipbrokers."],
+  ["Who is it for?", "Dry-bulk operators, owners’ chartering desks, cargo charterers, and shipbrokers."],
   ["How do we start?", "Book a 20-minute call, or forward one voyage pack (CP, SOF, draft B/L) to a dedicated Fix address and Fix replies directly with the checks and Excel sheet. No inbox access needed."],
   ["Does Fix learn how our desk works?", "Yes. Correct Fix once on fleet rules, clauses or draft tone, and it remembers for future runs. Isolated per desk, never pooled with other clients."],
   ["Can Fix send a message for me?", "Fix prepares a draft. You review it, make any changes and click Send. Fix never contacts a counterparty on its own."],

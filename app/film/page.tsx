@@ -3,7 +3,7 @@ import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import CallLink from "@/components/CallLink";
 import FilmPlayer from "@/components/FilmPlayer";
-import { FILM_LENGTH, FILM_POSTER, FILM_SRC } from "@/components/film";
+import { FILM_POSTER, FILM_SRC } from "@/components/film";
 
 const TITLE = "Fix by Berth · The film";
 const DESC = "Under two minutes with Fix by Berth: a chartering colleague inside your email, WhatsApp and ChatGPT.";
@@ -24,13 +24,9 @@ export default function FilmPage() {
     <main className="filmpage">
       <div className="wrap">
         <div className="fp-box">
-          <div className="fp-top">
-            <span className="label">Fix by Berth</span>
-            <span className="label">The film · {FILM_LENGTH}</span>
-          </div>
           <FilmPlayer />
           <div className="fp-foot">
-            <p className="fp-line">A chartering colleague inside your email, WhatsApp and ChatGPT. Works where you do. You send every message.</p>
+            <p className="fp-line">A chartering colleague inside your email, WhatsApp and ChatGPT. You send every message.</p>
             <div className="cta-row">
               <CallLink />
               <Link className="textlink" href="/fix">See Fix at work <Arrow /></Link>

@@ -1,5 +1,3 @@
-import Mark from "./Mark";
-
 function Attachment({ name }: { name: "Estimate" | "Laytime" }) {
   return (
     <div className="slip-foot">
@@ -19,7 +17,7 @@ const MOMENTS = [
     title: "Draft · Inbox",
     slip: (
       <>
-        <div className="recipient">To <strong>Owners’ brokers</strong><button disabled>Send · You</button></div>
+        <div className="recipient">To <strong>Owners’ brokers</strong><button disabled>Send</button></div>
         <p className="enquiry">
           Please offer MV Cramond Island.<br />
           50k steam coal, Taboneo / Krishnapatnam.<br />
@@ -94,17 +92,12 @@ export default function Ledger() {
               <p>{action}</p>
             </div>
             <div className="slip">
-              <div className="bar"><strong>{title}</strong><Mark /></div>
+              <div className="bar"><strong>{title}</strong></div>
               {slip}
             </div>
           </li>
         ))}
       </ol>
-      <div className="three stats">
-        <div><b>1</b><p>voyage, four channels</p></div>
-        <div><b>4</b><p>drafts sent by you</p></div>
-        <div><b>0</b><p>external sends by Fix</p></div>
-      </div>
     </section>
   );
 }

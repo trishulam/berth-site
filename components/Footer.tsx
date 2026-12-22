@@ -20,7 +20,7 @@ export default function Footer() {
       </div>
       <div className="wrap colophon">
         <Link className="brand" href="/" aria-label="Berth"><Mark />Berth</Link>
-        <span>© Berth · 2026</span>
+        <span>© 2026 Berth</span>
       </div>
     </footer>
   );

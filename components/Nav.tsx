@@ -39,7 +39,7 @@ export default function Nav() {
           <Link href="/film" aria-current={path === "/film" ? "page" : undefined} onClick={close}>Film</Link>
           <Link href="/#lifecycle" onClick={close}>How it works</Link>
           <Link href="/#thesis" onClick={close}>Why Berth</Link>
-          <Link href="#faq" onClick={close}>FAQ</Link>
+          <Link href={path === "/fix" ? "#faq" : "/#faq"} onClick={close}>FAQ</Link>
         </div>
         <CallLink onClick={close} />
       </div>

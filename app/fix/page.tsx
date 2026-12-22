@@ -20,33 +20,17 @@ const STEPS = [
 export default function FixPage() {
   return (
     <>
-      <header className="paper cover">
-        <div className="wrap">
-          <div className="folio">
-            <span>Firm <em>Berth</em></span>
-            <span>Status <b>Live</b></span>
-          </div>
-          <div className="index">
-            <strong>FIX</strong>
-            <div><span className="label">Scope</span>Chartering · Ops · Laytime</div>
-            <div><span className="label">Channels</span>Email · WhatsApp · MCP</div>
-          </div>
-        </div>
-        <div className="cover-image">
-          <div className="wrap plate">
-            <div>
-              <h1>Inside your email,<br /> WhatsApp and<br /> ChatGPT.</h1>
-              <p>One colleague for chartering, <span style={{ whiteSpace: "nowrap" }}>post-fixture</span> ops and laytime. Works where you do. You send every message.</p>
-              <div className="cta-row">
-                <FilmLink />
-                <CallLink />
-              </div>
+      <header className="cover">
+        <div className="wrap plate">
+          <div>
+            <h1>Inside your email,<br /> WhatsApp and<br /> ChatGPT.</h1>
+            <p>Fix is one colleague for chartering, <span style={{ whiteSpace: "nowrap" }}>post-fixture</span> ops and laytime. You send every message.</p>
+            <div className="cta-row">
+              <FilmLink />
+              <CallLink />
             </div>
-            <NightWatch priority />
           </div>
-        </div>
-        <div className="wrap">
-          <div className="folio caption"><span>berthmaritime.com/fix</span><em>Fix by Berth</em></div>
+          <NightWatch priority />
         </div>
       </header>
       <main>

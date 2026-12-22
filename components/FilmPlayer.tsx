@@ -1,16 +1,16 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FILM_LENGTH, FILM_POSTER, FILM_SRC } from "./film";
+import { FILM_LENGTH, FILM_SRC, FILM_STILL } from "./film";
 
-/** The film on its end card, with one clear play button beside the name; the player's own controls take over once it plays. */
+/** The film on an opening frame, with one clear play button; the player's own controls take over once it plays. */
 export default function FilmPlayer() {
   const v = useRef<HTMLVideoElement>(null);
   const [on, setOn] = useState(false);
   const play = () => { setOn(true); void v.current?.play(); };
   return (
     <div className={`player${on ? " on" : ""}`}>
-      <video ref={v} controls={on} preload="metadata" playsInline poster={FILM_POSTER} onPlay={() => setOn(true)}>
+      <video ref={v} controls={on} preload="metadata" playsInline poster={FILM_STILL} onPlay={() => setOn(true)}>
         <source src={FILM_SRC} type="video/mp4" />
       </video>
       {!on && (

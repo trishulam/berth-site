@@ -8,7 +8,7 @@ const STAGES = [
   },
   {
     title: "Prices voyages and redlines CPs", type: "Draft", context: "Inbox",
-    lead: "USD 21.10 pmt · $14.8k/d", detail: "17.6d estimate + Excel workbook attached.",
+    lead: "USD 13.75 pmt · $14.8k/d", detail: "17.6d estimate + Excel workbook attached.",
   },
   {
     title: "Checks docs and runs laytime", type: "Alert", context: "B/L & SOF",
@@ -27,7 +27,7 @@ export default function Lifecycle() {
         <div className="lifecycle-head">
           <h2>From first match<br /> to <em>final settlement.</em></h2>
           <div>
-            <p>Fix by Berth is one always-on colleague for the whole commercial voyage.</p>
+            <p>Fix by Berth is one <span style={{ whiteSpace: "nowrap" }}>always-on</span> colleague for the whole commercial voyage.</p>
             <Link className="textlink" href="/fix#circular">Follow a sample voyage <Arrow /></Link>
           </div>
         </div>

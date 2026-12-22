@@ -66,18 +66,16 @@ a:hover .arr { transform:translate(2px,-2px) }
   padding-block:clamp(64px,8vw,130px);
 }
 .hero .ship { width:110% }
-.signature { display:flex; align-items:center; gap:12px; font:italic 26px/1 var(--serif); margin-bottom:28px }
-.signature svg { width:36px }
 .hero h1 { font-size:min(4.8vw,74px); line-height:1.01; margin-left:-.03em }
 .intro,.plate p,.close p { font-size:clamp(16px,1.24vw,19px); margin-top:24px; color:var(--bone) }
 .intro { max-width:95% }
 
-/* Paper bands and Fix cover */
+/* Paper bands and plates */
 .folio,.bar { display:flex; align-items:center; justify-content:space-between; gap:16px }
 .folio { padding-block:22px; letter-spacing:.12em; flex-wrap:wrap }
 #lifecycle { padding-block:clamp(32px,4vw,60px) var(--section) }
 #lifecycle .folio { border-top:1px solid var(--ink) }
-.plate,.cover-image { background:var(--black); color:var(--bone); color-scheme:dark }
+.plate,.cover { background:var(--black); color:var(--bone); color-scheme:dark }
 .plate { display:grid; grid-template-columns:40% 60%; align-items:center }
 .plate > div { padding-block:clamp(44px,4.6vw,76px) }
 .lifecycle-head { display:grid; grid-template-columns:2fr 1fr; gap:var(--gap); align-items:end; margin-top:clamp(20px,2.8vw,44px) }
@@ -114,17 +112,7 @@ dd { max-width:58ch }
 .trust p,.faq p,.ledger-head p,.close p { color:var(--bone); opacity:.82 }
 
 /* Fix cover and scope */
-.cover .folio { border-bottom:1px solid var(--ink); padding-block:16px }
-.cover .folio span { display:flex; align-items:center; gap:14px }
-.folio em { font:italic 24px/1 var(--serif); text-transform:none; letter-spacing:0; color:var(--ink) }
-.folio b { font-weight:500; color:var(--ink) }
-.folio b::before { content:""; display:inline-block; width:6px; height:6px; background:currentColor; border-radius:50%; margin-right:7px; vertical-align:2px }
-.index { display:grid; grid-template-columns:2fr 1fr auto; align-items:flex-end; gap:24px; padding-block:24px 28px }
-.index strong { font:500 clamp(84px,9vw,140px)/.88 var(--sans); margin-left:-.06em; letter-spacing:-.065em }
-.index .label { display:block; margin-bottom:6px }
 .cover h1 { font-size:clamp(48px,5.9vw,96px); line-height:1 }
-.cover .caption { font:12px/1.4 var(--mono); letter-spacing:0; text-transform:none; color:var(--ink) }
-.caption em { font-size:20px }
 .steps { grid-template-columns:repeat(4,1fr); margin-block:50px 70px }
 .steps > div { border-top:1px solid var(--ink); padding-top:18px }
 .steps h3 { margin-top:24px; font-size:clamp(34px,3vw,46px) }
@@ -145,12 +133,10 @@ dd { max-width:58ch }
 .moment h3 { font-size:clamp(34px,3.3vw,52px); margin:14px 0 18px }
 .moment p { color:#D2CEC4 }
 .moment p + p { margin-top:6px }
-#circular .stats { border-color:var(--rule) }
 
 .ledger .slip { color-scheme:light; font-size:15px }
 .ledger .bar { padding:12px var(--inset); color:var(--black) }
 .ledger .bar strong,.recipient strong { font-weight:500 }
-.ledger .bar svg { width:25px }
 .recipient { display:flex; align-items:center; gap:12px; padding:12px var(--inset); color:var(--paper-ash); font-size:14px }
 .recipient strong { color:var(--ink) }
 .recipient button { margin-left:auto; font:500 12px/1.4 var(--sans); cursor:default; background:var(--black); color:var(--slip); padding:8px 14px; opacity:1 }
@@ -190,7 +176,7 @@ details[open] summary::after { content:"−" }
 .close h2 { font-size:clamp(66px,7vw,112px); line-height:.98 }
 .close em { display:block }
 .colophon { justify-content:space-between; padding-block:26px }
-.colophon span { font:12px var(--mono); color:var(--ash) }
+.colophon span { font:13px var(--sans); color:var(--ash) }
 
 @media (max-width:1100px) {
   .founder { display:grid; grid-template-columns:1fr 2fr; row-gap:10px }
@@ -226,7 +212,6 @@ details[open] summary::after { content:"−" }
   .hero-copy { padding-inline:var(--pad) }
   .hero .ship { width:100% }
   .hero h1 { font-size:min(10.6vw,65px) }
-  .signature { margin-bottom:20px; font-size:22px }
   .intro { max-width:100% }
   .intro,.plate p,.close p { margin-top:18px }
   .cta-row { gap:22px; margin-top:28px }
@@ -252,11 +237,6 @@ details[open] summary::after { content:"−" }
   .trust { padding-block:42px }
   .trust .three { gap:25px }
   .trust p,.steps p { margin-top:8px }
-  .index { grid-template-columns:1fr 1fr; gap:20px 10px; font-size:clamp(11px,3.1vw,15px) }
-  .index strong { grid-column:1/-1; font-size:72px }
-  .index > div:last-child { text-align:right }
-  .index .label { font-size:10px }
-  .cover .folio span { gap:10px }
   .cover h1 { font-size:clamp(44px,12.6vw,70px) }
   .steps { margin-block:34px 42px }
   .steps h3 { margin-top:12px }
@@ -311,18 +291,18 @@ details[open] summary::after { content:"−" }
 }
 
 /* film page */
-.filmpage { padding:120px 0 88px; background:var(--black); color:var(--bone) }
+.filmpage { padding:72px 0 88px; background:var(--black); color:var(--bone) }
 .fp-box { max-width:980px; margin:0 auto }
-.fp-top { display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--rule); padding:16px 0 20px }
 .player { position:relative; background:var(--black); border:1px solid var(--rule) }
 .player video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:var(--black) }
-.player .play { position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-end; gap:14px; padding:0 7.5% 9% 0; background:none; border:0; color:var(--bone); cursor:pointer }
+.player .play { position:absolute; inset:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; gap:14px; padding:0 0 6% 6%; background:none; border:0; color:var(--bone); cursor:pointer }
 .player .play svg { width:clamp(48px,6vw,80px); height:clamp(48px,6vw,80px); padding:clamp(12px,1.5vw,20px); border:1px solid rgba(236,232,221,.75); border-radius:50%; background:rgba(10,10,10,.55); transition:transform .25s,border-color .25s,background .25s }
 .player .play:hover svg { transform:scale(1.06); border-color:var(--bone); background:rgba(10,10,10,.78) }
 .player .play .label { color:var(--bone) }
 .fp-foot { display:grid; grid-template-columns:1fr auto; gap:36px; align-items:end; padding-top:36px }
 .fp-line { font:400 clamp(24px,3vw,32px)/1.18 var(--serif); letter-spacing:-.01em; color:var(--bone); max-width:34ch }
 @media (max-width:959px) {
-  .filmpage { padding:96px 0 64px }
+  .filmpage { padding:40px 0 64px }
   .fp-foot { grid-template-columns:1fr; gap:24px }
 }
+.missing { font-size:clamp(44px,5.5vw,88px) }
