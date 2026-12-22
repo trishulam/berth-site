@@ -6,7 +6,7 @@ import FilmPlayer from "@/components/FilmPlayer";
 import { FILM_POSTER, FILM_SRC } from "@/components/film";
 
 const TITLE = "Fix by Berth · The film";
-const DESC = "Two and a half minutes with Fix by Berth: a chartering colleague inside your email, WhatsApp and ChatGPT.";
+const DESC = "Under two minutes with Fix by Berth: a chartering colleague inside your email, WhatsApp and ChatGPT.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -26,7 +26,7 @@ export default function FilmPage() {
         <div className="fp-box">
           <div className="fp-top">
             <span className="label">Fix by Berth</span>
-            <span className="label">The film · 2:33</span>
+            <span className="label">The film · 1:43</span>
           </div>
           <FilmPlayer />
           <div className="fp-foot">
