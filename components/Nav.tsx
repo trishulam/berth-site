@@ -36,6 +36,7 @@ export default function Nav() {
         </button>
         <div className={open ? "menu open" : "menu"} id="menu">
           <Link href="/fix" aria-current={path === "/fix" ? "page" : undefined} onClick={close}>Fix</Link>
+          <Link href="/film" aria-current={path === "/film" ? "page" : undefined} onClick={close}>Film</Link>
           <Link href="/#lifecycle" onClick={close}>How it works</Link>
           <Link href="/#thesis" onClick={close}>Why Berth</Link>
           <Link href="#faq" onClick={close}>FAQ</Link>

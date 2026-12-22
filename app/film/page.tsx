@@ -3,7 +3,7 @@ import Link from "next/link";
 import Arrow from "@/components/Arrow";
 import CallLink from "@/components/CallLink";
 import FilmPlayer from "@/components/FilmPlayer";
-import { FILM_POSTER, FILM_SRC } from "@/components/film";
+import { FILM_LENGTH, FILM_POSTER, FILM_SRC } from "@/components/film";
 
 const TITLE = "Fix by Berth · The film";
 const DESC = "Under two minutes with Fix by Berth: a chartering colleague inside your email, WhatsApp and ChatGPT.";
@@ -26,7 +26,7 @@ export default function FilmPage() {
         <div className="fp-box">
           <div className="fp-top">
             <span className="label">Fix by Berth</span>
-            <span className="label">The film · 1:43</span>
+            <span className="label">The film · {FILM_LENGTH}</span>
           </div>
           <FilmPlayer />
           <div className="fp-foot">

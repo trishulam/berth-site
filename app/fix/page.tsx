@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CallLink from "@/components/CallLink";
+import FilmLink from "@/components/FilmLink";
 import { Channels, NightWatch, Trust } from "@/components/Desk";
 import Ledger from "@/components/Ledger";
 import Faq from "@/components/Faq";
@@ -36,7 +37,10 @@ export default function FixPage() {
             <div>
               <h1>Inside your email,<br /> WhatsApp and<br /> ChatGPT.</h1>
               <p>One colleague for chartering, <span style={{ whiteSpace: "nowrap" }}>post-fixture</span> ops and laytime. Works where you do. You send every message.</p>
-              <CallLink />
+              <div className="cta-row">
+                <FilmLink />
+                <CallLink />
+              </div>
             </div>
             <NightWatch priority />
           </div>
